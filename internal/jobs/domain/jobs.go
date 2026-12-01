@@ -12,6 +12,6 @@ type Jobs struct {
 	Status       string //maybe change this to an enum later
 	RetryCount   int8
 	CreatedAt    time.Time
-	UpdatedAt    time.Time
+	UpdatedAt    *time.Time
 	ErrorMessage *string
 }
