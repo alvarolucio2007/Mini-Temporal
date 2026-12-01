@@ -1,0 +1,63 @@
+openapi: "3.0.0"
+info:
+    version: 0.0.1
+    title: Mini-Temporal API
+paths:
+    /health:
+        get:
+            operationId: HealthCheck
+            responses:
+                "200":
+                    description: Healthy API
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/HealthResponse"
+    /jobs:
+        post:
+            operationId: Create a Job
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/CreateJobRequest"
+            responses:
+                "202":
+                    description: Job posted successfully
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/CreateJobResponse"
+                "500":
+                    description: Internal Server Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+    schemas:
+        HealthResponse:
+            type: object
+            required: [postgres_health, nats_health]
+            properties:
+                postgres_health: { type: boolean }
+                nats_health: { type: boolean }
+        CreateJobRequest:
+            type: object
+            required: [type, payload, status]
+            properties:
+                type: { type: string }
+                payload: { type: object, additionalProperties: true }
+                status: { type: string }
+        CreateJobResponse:
+            type: object
+            required: [id]
+            properties:
+                id: { type: string }
+        ErrorResponse:
+            type: object
+            required: [error]
+            properties:
+                error: { type: string }
