@@ -11,10 +11,21 @@ services:
         ports:
             - "5432:5432"
         healthcheck:
-            test: ["CMD-SHELL", "pg_isready -U admin -d bazaargo"]
+            test: ["CMD-SHELL", "pg_isready -U admin -d minitemporal"]
             interval: 5s
             timeout: 5s
             retries: 5
+    migrate:
+        image: migrate/migrate:4
+        volumes:
+            - ./database/migrations:/migrations:z
+        entrypoint: ["/bin/sh", "-c"]
+        command:
+            - |
+                /migrate -path=/migrations -database "postgresql://admin:root@pg-db:5432/minitemporal?sslmode=disable" up
+        depends_on:
+            pg-db:
+                condition: service_healthy
     nats:
         image: nats:2.15-alpine3.22
         ports:
