@@ -46,11 +46,10 @@ components:
                 nats_health: { type: boolean }
         CreateJobRequest:
             type: object
-            required: [type, payload, status]
+            required: [type, payload]
             properties:
                 type: { type: string }
                 payload: { type: object, additionalProperties: true }
-                status: { type: string }
         CreateJobResponse:
             type: object
             required: [id]
