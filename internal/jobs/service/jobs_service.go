@@ -25,7 +25,7 @@ type CreateJobPayload struct {
 
 func (s *JobService) Create(ctx context.Context, payload CreateJobPayload) (string, error) {
 	job := domain.Jobs{
-		ID:           uuid.New(),
+		ID:           uuid.NewV7(),
 		Type:         payload.Type,
 		Payload:      payload.Payload,
 		Status:       "RUNNING",
