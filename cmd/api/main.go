@@ -17,7 +17,7 @@ func main() {
 	jobRepo := postgres.NewJobsRepo(pgdb)
 	svc := service.NewJobService(jobRepo)
 	handler := api.NewServerHandler(svc)
-	if err := handler.Run(handler.Mount(), "localhost:8080"); err != nil {
+	if err := handler.Run(handler.Mount(), "localhost:8090"); err != nil {
 		log.Fatalf("main: error while booting HTTP server %v", err)
 	}
 
