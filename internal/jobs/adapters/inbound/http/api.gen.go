@@ -23,7 +23,6 @@ import (
 // CreateJobRequest defines model for CreateJobRequest.
 type CreateJobRequest struct {
 	Payload map[string]interface{} `json:"payload"`
-	Status  string                 `json:"status"`
 	Type    string                 `json:"type"`
 }
 
@@ -396,14 +395,13 @@ func (sh *strictHandler) CreateAJob(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"tFNNb9RADP0rkeEYNqGIS26lQqIrIVXADSE0yXg3s8yOp2OnUlTlv6OZqbofydJLOWWUZz8/P9uP0NHe",
-	"k0MnDM0jcNfjXqXnTUAluKb2G94PyBL/+UAegxhMEV6NlpSOT6W1EUNO2bujEAkDliCjR2iA2h12AlMJ",
-	"LEqGxPAEsQTjthHKP2bAVELA+8EE1ND8zGj5XP+Z8ddCsaM22JNjnPdh9MsljV5k/xwChcvMGOGXyXPY",
-	"Ev8XVFb6ywWcEv7dp6CjMi2RReUigSeWbcB/BZ2JOc8oT4rMRcZ84zaUqI3YiH01zrz7gXtPQdni+u4W",
-	"SnjAwIYcNFCv6tX7KI48OuUNNPBhVa/qNFLpU2PVQe8W0+7FtlXcsVsNzZMxNz12fyDqzwal1Ku6jp+O",
-	"nKBLqcp7a7qUXO2Y3GHT4+ttwA008KY6nEKVUa7O/E/NauQuGC+5mRwxpianhFc7avN9EC8ozwt5vaYW",
-	"svHI8on0+GqaZ4c7nY44XuU08+zqf9S/bNua2iL6g7rgoeuQeTNYO8at+PiK8zu9zwUdt04wOGWL7xge",
-	"MBQpIQ1ymv4OAA==",
+	"tFNNj9QwDP0rleFYpmURl96WFRIzEtIKuCGE0sYzzZCJs467UjXqf0dJWOarw16WU6Pafn5+ft5DRztP",
+	"Dp0EaPYQuh53Kj3vGJXgitov+DBgkPjPM3lkMZgyvBotKR2fSmsjhpyy90cpwgOWIKNHaIDaLXYC09OP",
+	"/VMgCBu3gWkqgfFhMIwamu85Wv5t8mMG6Ihi8OQCXnI0+vlOZh79IzPxdWSM4efBc9oc/idUVvrrDZyS",
+	"8LNPSUdtWiKLykUAT0E2jP9KOiNzXlGeNLkkGeuNW1OCNmJj7LNx5s033HliZYvb+yWU8IgcDDlooF7U",
+	"i7eRHHl0yhto4N2iXtRpk9KnwaoD3w0mX8WxVfTPUkPzR5i7HrtfEPlngVLpTV3HT0dO0KVS5b01XSqu",
+	"toHcwcXx9ZpxDQ28qg42r3I0VGf6p2E1ho6NlzxMzhjTkFOKV1tqs/cpzDDPhrxdUQtZeAzygfT4Ypwv",
+	"jnI6XXG8uOlCs5v/0f+6bCtqi6gP6iIMXYchrAdrx+iK9y+4v9P7nOGxdILslC2+Ij8iF6kgLXKafg8A",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,
