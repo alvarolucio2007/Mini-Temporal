@@ -39,3 +39,6 @@ func (s *JobService) Create(ctx context.Context, payload CreateJobPayload) (stri
 	}
 	return job.ID.String(), nil
 }
+func (s *JobService) Health(ctx context.Context) error {
+	return s.repo.Ping(ctx)
+}
