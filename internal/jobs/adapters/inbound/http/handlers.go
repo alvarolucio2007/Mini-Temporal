@@ -33,5 +33,8 @@ func (s *ServerHandler) CreateAJob(ctx context.Context, request CreateAJobReques
 
 // HealthCheck implements [StrictServerInterface].
 func (s *ServerHandler) HealthCheck(ctx context.Context, request HealthCheckRequestObject) (HealthCheckResponseObject, error) {
-	panic("unimplemented")
+	if err := s.jobService.Health(ctx); err != nil {
+		return nil, err
+	}
+	return HealthCheck200JSONResponse{NatsHealth: true, PostgresHealth: true}, nil
 }
